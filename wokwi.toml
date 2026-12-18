@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "build/Debug/NUCLEO_C031C6_Calculator.elf"
+elf = "build/Debug/NUCLEO_C031C6_Calculator.elf"

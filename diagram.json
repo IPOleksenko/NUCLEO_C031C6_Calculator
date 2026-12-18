@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "author": "IPOleksenko",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -20,
+      "left": 320,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": 190,
+      "left": 580,
+      "attrs": {
+        "keys": [
+          "sin", "cos", "tan", "√",
+          "(", ")", "^", "%",
+          "ln", "log", "π", "e",
+          "AC", "DEL", "±", "M+"
+        ]
+      }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad2",
+      "top": 190,
+      "left": 320,
+      "attrs": {
+        "keys": [
+          "7", "8", "9", "÷",
+          "4", "5", "6", "×",
+          "1", "2", "3", "-",
+          "0", ".", "=", "+"
+        ]
+      }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "lcd1:GND", "nucleo:GND.1", "black", [ "v0" ] ],
+    [ "lcd1:VCC", "nucleo:5V.1", "red", [ "v0" ] ],
+    [ "lcd1:SCL", "nucleo:PA9", "green", [ "v0" ] ],
+    [ "lcd1:SDA", "nucleo:PA10", "blue", [ "v0" ] ],
+    [ "nucleo:PA0", "keypad1:R1", "orange", [ "v0" ] ],
+    [ "nucleo:PA1", "keypad1:R2", "yellow", [ "v0" ] ],
+    [ "nucleo:PA4", "keypad1:R3", "green", [ "v0" ] ],
+    [ "nucleo:PA6", "keypad1:R4", "cyan", [ "v0" ] ],
+    [ "keypad1:R1", "keypad2:R1", "orange", [ "v0" ] ],
+    [ "keypad1:R2", "keypad2:R2", "yellow", [ "v0" ] ],
+    [ "keypad1:R3", "keypad2:R3", "green", [ "v0" ] ],
+    [ "keypad1:R4", "keypad2:R4", "cyan", [ "v0" ] ],
+    [ "nucleo:PB0", "keypad1:C1", "purple", [ "v0" ] ],
+    [ "nucleo:PB1", "keypad1:C2", "blue", [ "v0" ] ],
+    [ "nucleo:PB2", "keypad1:C3", "gray", [ "v0" ] ],
+    [ "nucleo:PB3", "keypad1:C4", "white", [ "v0" ] ],
+    [ "nucleo:PB4", "keypad2:C1", "brown", [ "v0" ] ],
+    [ "nucleo:PB5", "keypad2:C2", "gold", [ "v0" ] ],
+    [ "nucleo:PB6", "keypad2:C3", "magenta", [ "v0" ] ],
+    [ "nucleo:PB7", "keypad2:C4", "limegreen", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
