@@ -46,6 +46,7 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/lcd2004.c
     Core/Src/keypad.c
+    Core/Src/calc.c
 )
 
 # Add include paths

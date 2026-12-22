@@ -3,6 +3,32 @@
 #include "gpio.h"
 #include "lcd2004.h"
 #include "keypad.h"
+#include "calc.h"
+#include <string.h>
+
+static Calc_State s_calc;
+
+static void render_calculator_screen(const Calc_State *calc)
+{
+  size_t total_len = strlen(calc->expr);
+
+  if (total_len == 0U)
+  {
+    LCD2004_PrintLine(0U, "NUCLEO_C031C6_");
+    LCD2004_PrintLine(1U, "Calculator");
+    LCD2004_PrintLine(2U, "");
+    LCD2004_PrintLine(3U, (calc->status_line[0] != '\0') ? calc->status_line : "Waiting for input...");
+  }
+  else
+  {
+    for (uint8_t row = 0U; row < 3U; row++)
+    {
+      size_t start = (size_t)row * LCD2004_COLS;
+      LCD2004_PrintLine(row, (start < total_len) ? (calc->expr + start) : "");
+    }
+    LCD2004_PrintLine(3U, calc->status_line);
+  }
+}
 
 COM_InitTypeDef BspCOMInit;
 __IO uint32_t BspButtonState = BUTTON_RELEASED;
@@ -46,15 +72,15 @@ int main(void)
 
   BSP_LED_On(LED_GREEN);
 
+  Calc_Init(&s_calc);
+
   if (LCD2004_Init(&hi2c1) != HAL_OK)
   {
     printf("LCD2004 not found on I2C1! Error=0x%lX\n\r", (unsigned long)hi2c1.ErrorCode);
   }
   else
   {
-    LCD2004_PrintLine(0, "NUCLEO-C031C6 Calc");
-    LCD2004_PrintLine(1, "Last pressed key:");
-    LCD2004_PrintLine(2, "Key: (waiting...)");
+    render_calculator_screen(&s_calc);
   }
 
   Keypad_Init();
@@ -64,12 +90,10 @@ int main(void)
     const char *key = Keypad_Poll();
     if (key != NULL)
     {
-      char buf[16];
-      snprintf(buf, sizeof(buf), "%-12s", key);
-      LCD2004_SetCursor(2, 5);
-      LCD2004_Print(buf);
+      Calc_HandleKey(&s_calc, key);
+      render_calculator_screen(&s_calc);
       BSP_LED_Toggle(LED_GREEN);
-      printf("Key pressed: %s\n\r", key);
+      printf("Key: %s | Expr: %s | %s\n\r", key, s_calc.expr, s_calc.status_line);
     }
 
     if (BspButtonState == BUTTON_PRESSED)

@@ -1,4 +1,5 @@
 #include "lcd2004.h"
+#include <stdio.h>
 
 #define LCD_ADDR_PRIMARY    (0x27U << 1)
 #define LCD_ADDR_SECONDARY  (0x3FU << 1)
@@ -178,4 +179,17 @@ void LCD2004_PrintLine(uint8_t row, const char *str)
 
   LCD2004_SetCursor(row, 0U);
   LCD2004_Print(buf);
+}
+
+void LCD2004_PrintError(const char *str)
+{
+  char text[LCD2004_COLS+1];
+  
+  if (str != NULL) {
+    snprintf(text, sizeof text, "ERROR: %s", str);
+  } else {
+    snprintf(text, sizeof text, "ERROR");
+  }
+
+  LCD2004_PrintLine(3, text);
 }

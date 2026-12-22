@@ -38,6 +38,11 @@ void LCD2004_Print(const char *str);
  */
 void LCD2004_PrintLine(uint8_t row, const char *str);
 
+/**
+ * @brief Displays an error message on the LCD.
+ */
+void LCD2004_PrintError(const char *str);
+
 #ifdef __cplusplus
 }
 #endif
